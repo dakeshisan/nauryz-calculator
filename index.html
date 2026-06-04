@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор ипотеки «Наурыз» — Отбасы банк | ATAMŪRA GROUP</title>
+<style>
+  :root{
+    /* ATAMURA brand: бирюза / золото / навы */
+    --teal-900:#0c3b3b;
+    --teal-700:#0f5a57;
+    --teal-600:#12736e;
+    --teal-500:#159c93;
+    --teal-100:#e3f4f2;
+    --teal-50:#f1faf9;
+    --gold-600:#b8860b;
+    --gold-500:#d4a017;
+    --gold-400:#e3b53d;
+    --gold-100:#fbf3dd;
+    --gold-text:#8a6512;      /* затемнённое золото для текста на светлом фоне — WCAG AA ≥4.5:1 */
+    --gold-on-dark:#ffd676;   /* светлое золото для текста на тёмно-бирюзовом фоне */
+    --navy:#16304e;
+    --ink:#13282b;
+    --muted:#5b6f72;
+    --line:#dde7e6;
+    --bg:#f5f8f8;
+    --white:#ffffff;
+    --danger-bg:#fdeceb;
+    --danger:#b3261e;
+    --danger-line:#f3c4c0;
+    --ok:#1c7c54;
+    --radius:16px;
+    --radius-sm:10px;
+    --shadow:0 1px 2px rgba(12,59,59,.06),0 8px 28px rgba(12,59,59,.08);
+    --shadow-sm:0 1px 2px rgba(12,59,59,.06);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;font-family:var(--font);color:var(--ink);
+    background:var(--bg);line-height:1.5;font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+
+  /* Header */
+  header.hero{
+    background:linear-gradient(135deg,var(--teal-900) 0%,var(--teal-700) 60%,var(--teal-600) 100%);
+    color:#fff;padding:28px 16px 30px;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;
+    background:radial-gradient(circle,rgba(212,160,23,.28),transparent 70%);pointer-events:none;
+  }
+  .hero-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+  .brand-row{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-400);font-weight:600}
+  .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--gold-500);box-shadow:0 0 0 4px rgba(212,160,23,.25)}
+  h1{margin:10px 0 6px;font-size:clamp(22px,4.2vw,32px);font-weight:800;letter-spacing:-.01em}
+  .hero-sub{margin:0;color:rgba(255,255,255,.82);font-size:15px;max-width:640px}
+  .hero-badge{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    padding:6px 12px;border-radius:999px;font-size:13px;color:#fff}
+  .hero-badge b{color:var(--gold-400)}
+
+  /* Layout */
+  .grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:24px}
+  @media(min-width:880px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
+
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:22px}
+  .card h2{margin:0 0 4px;font-size:18px;font-weight:750;color:var(--teal-900);display:flex;align-items:center;gap:9px}
+  .card .card-hint{margin:0 0 18px;font-size:13.5px;color:var(--muted)}
+  .ico{width:22px;height:22px;flex:0 0 auto;color:var(--teal-500)}
+
+  /* Form */
+  .field{margin-bottom:18px}
+  .field:last-child{margin-bottom:0}
+  label.lbl{display:block;font-size:13.5px;font-weight:650;color:var(--ink);margin-bottom:7px}
+  label.lbl .req{color:var(--gold-600)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+  .hint.warn{color:var(--danger)}
+  .hint.good{color:var(--ok)}
+
+  input[type=text],input[type=number],select{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--radius-sm);
+    font-size:16px;font-family:inherit;color:var(--ink);background:var(--white);transition:border-color .15s,box-shadow .15s;
+    -moz-appearance:textfield;
+  }
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input:focus,select:focus{outline:none;border-color:var(--teal-500);box-shadow:0 0 0 3px rgba(21,156,147,.16)}
+  input[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+  select{appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='14'%20height='8'%20viewBox='0%200%2014%208'%3E%3Cpath%20fill='%235b6f72'%20d='M1%201l6%206%206-6'%20stroke='%235b6f72'%20stroke-width='1.6'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;cursor:pointer}
+
+  .input-suffix{position:relative}
+  .input-suffix .suffix{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none;font-weight:600}
+  .input-suffix input{padding-right:38px}
+
+  /* Down-payment toggle */
+  .dp-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}
+  .seg{display:inline-flex;background:var(--teal-50);border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:3px;gap:2px}
+  .seg button{border:none;background:transparent;font:inherit;font-size:14px;font-weight:650;color:var(--muted);
+    padding:0 14px;border-radius:7px;cursor:pointer;transition:all .15s;min-width:56px}
+  .seg button[aria-pressed="true"]{background:var(--teal-600);color:#fff;box-shadow:var(--shadow-sm)}
+  .seg button:focus-visible{outline:2px solid var(--teal-500);outline-offset:2px}
+
+  /* Slider */
+  .slider-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .slider-val{font-size:15px;font-weight:750;color:var(--teal-700)}
+  input[type=range]{width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--teal-500) var(--pct,40%),var(--line) var(--pct,40%));
+    appearance:none;-webkit-appearance:none;cursor:pointer;margin:6px 0}
+  input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+    background:var(--white);border:3px solid var(--teal-600);box-shadow:var(--shadow-sm);cursor:pointer;margin-top:-1px}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--white);border:3px solid var(--teal-600);cursor:pointer}
+  input[type=range]:focus-visible{outline:2px solid var(--teal-500);outline-offset:6px;border-radius:6px}
+  input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(21,156,147,.25)}
+  input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(21,156,147,.25)}
+  .ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  .rate-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+  .rate-row .reset-rate{font-size:12.5px;color:var(--teal-600);background:none;border:none;cursor:pointer;padding:8px 4px;text-decoration:underline;white-space:nowrap}
+  .rate-row .reset-rate:hover{color:var(--teal-700)}
+
+  details.adv{margin-top:4px;border-top:1px dashed var(--line);padding-top:14px}
+  details.adv>summary{cursor:pointer;font-size:13.5px;font-weight:650;color:var(--teal-700);list-style:none;display:flex;align-items:center;gap:7px;user-select:none}
+  details.adv>summary::-webkit-details-marker{display:none}
+  details.adv>summary::before{content:"+";display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;
+    background:var(--teal-50);border-radius:6px;font-weight:800;color:var(--teal-600);font-size:15px}
+  details.adv[open]>summary::before{content:"–"}
+  .adv-body{margin-top:14px}
+
+  /* Validation banner */
+  .errors{display:none;margin:0 0 16px;padding:12px 14px;background:var(--danger-bg);border:1px solid var(--danger-line);
+    border-radius:var(--radius-sm);color:var(--danger);font-size:13.5px}
+  .errors.show{display:block}
+  .errors ul{margin:6px 0 0;padding-left:20px}
+  .errors li{margin:3px 0}
+  .errors strong{display:flex;align-items:center;gap:7px}
+
+  /* Results */
+  .kpi-hero{background:linear-gradient(135deg,var(--teal-700),var(--teal-600));color:#fff;border-radius:var(--radius);padding:22px 22px 20px;margin-bottom:16px;position:relative;overflow:hidden}
+  .kpi-hero::after{content:"";position:absolute;right:-40px;bottom:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(212,160,23,.3),transparent 70%)}
+  .kpi-hero .lab{font-size:13px;color:rgba(255,255,255,.82);letter-spacing:.02em;margin:0;position:relative}
+  .kpi-hero .big{font-size:clamp(28px,6vw,40px);font-weight:850;letter-spacing:-.02em;margin:4px 0 2px;position:relative}
+  .kpi-hero .big .cur{font-size:.5em;font-weight:600;opacity:.85;margin-left:4px}
+  .kpi-hero .sub{font-size:13px;color:rgba(255,255,255,.78);margin:0;position:relative}
+  .phase-pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    border-radius:999px;padding:5px 11px;font-size:12.5px;position:relative}
+  .phase-pill .gold{color:var(--gold-on-dark);font-weight:800;white-space:nowrap}
+  .hero-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;position:relative}
+  .hero-split>div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:9px 12px}
+  .hs-lab{display:block;font-size:11.5px;color:rgba(255,255,255,.82);line-height:1.35}
+  .hs-val{display:block;font-size:16px;font-weight:800;color:#fff;margin-top:3px;white-space:nowrap}
+  .hs-val.gold{color:var(--gold-on-dark)}
+
+  .kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .kpi{background:var(--teal-50);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px}
+  .kpi .lab{font-size:12px;color:var(--muted);margin:0 0 5px;font-weight:600;display:flex;align-items:center;gap:5px}
+  .kpi .val{font-size:19px;font-weight:800;color:var(--teal-900);letter-spacing:-.01em}
+  .kpi .val small{font-size:13px;font-weight:600;color:var(--muted)}
+  .kpi.accent{background:var(--gold-100);border-color:#eedca8}
+  .kpi.accent .val{color:var(--gold-text)}
+  .kpi.full{grid-column:1/-1}
+
+  .meta-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:12px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--ink)}
+  .chip b{color:var(--teal-700)}
+
+  /* Two-phase breakdown */
+  .phases{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+  .phase{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .phase:last-child{border-bottom:none}
+  .phase.p1{background:var(--teal-50)}
+  .phase.p2{background:var(--gold-100)}
+  .phase-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .phase-h .name{font-weight:750;font-size:14px;color:var(--teal-900)}
+  .phase.p2 .phase-h .name{color:var(--gold-text)}
+  .phase-h .rate{font-size:13px;font-weight:700;color:var(--teal-700);background:#fff;border-radius:999px;padding:3px 10px;border:1px solid var(--line)}
+  .phase-rows{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+  .phase-rows .r{font-size:12.5px;color:var(--muted)}
+  .phase-rows .r b{display:block;font-size:14.5px;color:var(--ink);font-weight:700;margin-top:1px}
+  .phase-note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+
+  /* Schedule */
+  .sched-card{margin-top:20px}
+  .sched-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .sched-controls .seg{margin-left:auto}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px;border-radius:var(--radius-sm)}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:540px}
+  thead th{position:sticky;top:0;background:var(--teal-900);color:#fff;font-weight:650;text-align:right;padding:10px 12px;font-size:12px;white-space:nowrap}
+  thead th:first-child{text-align:left;border-top-left-radius:8px}
+  thead th:last-child{border-top-right-radius:8px}
+  tbody td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+  tbody td:first-child{text-align:left;font-weight:650;color:var(--teal-900)}
+  tbody tr:nth-child(even){background:var(--teal-50)}
+  tbody tr.phase-sep td{background:var(--gold-100);font-weight:700;color:var(--gold-text);text-align:left;font-size:12px;padding:7px 12px}
+  .table-scroll{max-height:520px;overflow-y:auto}
+
+  /* Conditions / footer */
+  .cond-card{margin-top:20px}
+  .cond-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:620px){.cond-grid{grid-template-columns:1fr 1fr}}
+  .cond{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;background:var(--teal-50);border:1px solid var(--line);border-radius:var(--radius-sm)}
+  .cond .ci{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--teal-600);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
+  .cond .ct{font-size:12px;color:var(--muted);font-weight:600}
+  .cond .cv{font-size:14px;color:var(--ink);font-weight:700;margin-top:2px}
+  .cond .cv span{font-weight:500;color:var(--muted);font-size:12.5px;display:block}
+
+  .disclaimer{margin-top:18px;padding:16px 18px;background:#fff8ec;border:1px solid #f0dba8;border-radius:var(--radius-sm);font-size:13px;color:#6b5414;line-height:1.55}
+  .disclaimer b{color:#8a6a12}
+  .src{margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .src a{color:var(--teal-600);text-decoration:none;border-bottom:1px solid rgba(18,115,110,.3)}
+  .src a:hover{color:var(--teal-700);border-bottom-color:var(--teal-600)}
+  .src-list{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
+
+  footer.foot{text-align:center;margin-top:30px;font-size:12px;color:var(--muted)}
+  footer.foot .as-of{font-weight:600;color:var(--ink)}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* the variant description box */
+  .var-desc{margin-top:10px;padding:11px 13px;background:var(--teal-50);border:1px solid var(--line);border-left:3px solid var(--teal-500);border-radius:8px;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .var-desc b{color:var(--teal-800,#0f5a57)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-row"><span class="brand-dot"></span> ATAMŪRA GROUP · Мы создаём наследие</div>
+    <h1>Калькулятор ипотеки «Наурыз»</h1>
+    <p class="hero-sub">Государственная программа Отбасы банка на покупку первого жилья. Двухэтапный заём: предварительный (7% / 9%) → жилищный (3,5%–5%). Расчёт ежемесячного платежа, переплаты и графика погашения.</p>
+    <span class="hero-badge">Условия на <b>&nbsp;04.06.2026</b>&nbsp;· предварительный расчёт</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+
+    <!-- ============ INPUT ============ -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        Параметры расчёта
+      </h2>
+      <p class="card-hint">Заполните поля — результат обновится автоматически.</p>
+
+      <div class="errors" id="errBox" role="alert" aria-live="assertive">
+        <strong>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          Проверьте параметры:
+        </strong>
+        <ul id="errList"></ul>
+      </div>
+
+      <form id="calcForm" novalidate>
+        <!-- Variant -->
+        <div class="field">
+          <label class="lbl" for="variant">Направление программы <span class="req" aria-hidden="true">*</span></label>
+          <select id="variant" name="variant" aria-describedby="variantDesc"></select>
+          <div class="var-desc" id="variantDesc"></div>
+        </div>
+
+        <!-- Region -->
+        <div class="field">
+          <label class="lbl" for="region">Регион покупки <span class="req" aria-hidden="true">*</span></label>
+          <select id="region" name="region"></select>
+          <p class="hint" id="regionHint"></p>
+        </div>
+
+        <!-- Property price -->
+        <div class="field">
+          <label class="lbl" for="price">Стоимость жилья <span class="req" aria-hidden="true">*</span></label>
+          <div class="input-suffix">
+            <input type="text" inputmode="numeric" id="price" name="price" value="30 000 000" autocomplete="off"
+                   aria-describedby="priceHint">
+            <span class="suffix">₸</span>
+          </div>
+          <p class="hint" id="priceHint">Лимит — это максимальная сумма займа. Потолок цены = сумма займа + первоначальный взнос.</p>
+        </div>
+
+        <!-- Down payment -->
+        <div class="field">
+          <label class="lbl" for="dpValue">Первоначальный взнос <span class="req" aria-hidden="true">*</span></label>
+          <div class="dp-row">
+            <div class="input-suffix">
+              <input type="text" inputmode="decimal" id="dpValue" name="dpValue" value="20" autocomplete="off"
+                     aria-describedby="dpHint">
+              <span class="suffix" id="dpSuffix">%</span>
+            </div>
+            <div class="seg" role="group" aria-label="Единица первоначального взноса">
+              <button type="button" id="dpPct" aria-pressed="true">%</button>
+              <button type="button" id="dpAbs" aria-pressed="false">₸</button>
+            </div>
+          </div>
+          <p class="hint" id="dpHint"></p>
+        </div>
+
+        <!-- Term slider -->
+        <div class="field">
+          <div class="slider-head">
+            <label class="lbl" for="term" style="margin:0">Срок кредита</label>
+            <span class="slider-val"><span id="termVal">19</span> лет</span>
+          </div>
+          <input type="range" id="term" name="term" min="1" max="19" step="1" value="19"
+                 aria-describedby="termHint" aria-valuetext="19 лет">
+          <div class="ticks"><span>1 год</span><span id="termMaxTick">19 лет (макс.)</span></div>
+          <p class="hint" id="termHint">Максимум по «Наурыз» — 19 лет (8 предварительный + 11 жилищный).</p>
+        </div>
+
+        <!-- Rate (editable) -->
+        <div class="field">
+          <label class="lbl" for="rate">Ставка предварительного этапа, % годовых</label>
+          <div class="rate-row">
+            <div class="input-suffix">
+              <input type="text" inputmode="decimal" id="rate" name="rate" value="7" autocomplete="off" aria-describedby="rateHint">
+              <span class="suffix">%</span>
+            </div>
+            <button type="button" class="reset-rate" id="resetRate">сбросить</button>
+          </div>
+          <p class="hint" id="rateHint">Ставка подставлена из выбранного направления, можно изменить вручную.</p>
+        </div>
+
+        <!-- Advanced: housing phase -->
+        <details class="adv" id="advBlock">
+          <summary>Жилищный этап и точка перехода (детально)</summary>
+          <div class="adv-body">
+            <div class="field">
+              <label class="lbl" for="opRate">Оценочный показатель (ОП) на момент перехода</label>
+              <input type="range" id="opRate" name="opRate" min="16" max="48" step="1" value="16" aria-describedby="opHint">
+              <div class="slider-head" style="margin-top:8px">
+                <span class="hint" style="margin:0">ОП = <b id="opShow">16</b></span>
+                <span class="slider-val">ставка жилищного этапа: <span id="housingRateShow">5,0</span>%</span>
+              </div>
+              <p class="hint" id="opHint">ОП=16 → 5,0%; ОП=20 → 4,8%; ОП=48 → 3,5% (минимум). Чем выше ОП — тем ниже ставка. Промежуточные значения — линейная оценка между якорями.</p>
+            </div>
+            <div class="field">
+              <label class="lbl" for="phase1Years">Длительность предварительного этапа, лет</label>
+              <div class="input-suffix">
+                <input type="text" inputmode="numeric" id="phase1Years" name="phase1Years" value="8" autocomplete="off" aria-describedby="p1Hint">
+                <span class="suffix">лет</span>
+              </div>
+              <p class="hint" id="p1Hint">Переход происходит после накопления 50% суммы займа и ОП≥16, при «возрасте» депозита от 3 лет. Минимум 3 года, максимум 8 лет. Остаток срока идёт по жилищной ставке.</p>
+            </div>
+          </div>
+        </details>
+      </form>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="card" aria-labelledby="res-title" aria-live="polite">
+      <h2 id="res-title">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 4-6"/></svg>
+        Результат
+      </h2>
+      <p class="card-hint">Аннуитетный платёж. Двухэтапная модель «Наурыз».</p>
+
+      <div class="kpi-hero">
+        <p class="lab">Ежемесячная нагрузка · этап 1 (проценты банку + накопления на депозит)</p>
+        <div class="big"><span id="rMonthly">—</span><span class="cur">₸/мес</span></div>
+        <p class="sub" id="rMonthlySub">Проценты банку + ваши накопления на депозит.</p>
+        <div class="hero-split">
+          <div><span class="hs-lab">проценты банку</span><span class="hs-val" id="rInterestOnly">—</span></div>
+          <div><span class="hs-lab">взнос на депозит ≈ (ваши накопления)</span><span class="hs-val gold" id="rDeposit">—</span></div>
+        </div>
+        <div class="phase-pill">Этап 2 (жилищный): <span class="gold" id="rPhase2Pay">—</span>&nbsp;₸/мес — только платёж банку (накопления уже закрыли 50% долга)</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <p class="lab">Сумма займа</p>
+          <div class="val" id="rLoan">—</div>
+        </div>
+        <div class="kpi">
+          <p class="lab">Первоначальный взнос</p>
+          <div class="val" id="rDp">—</div>
+        </div>
+        <div class="kpi full">
+          <p class="lab">Проценты банку за весь срок (оба этапа)</p>
+          <div class="val" id="rOverpay">—</div>
+        </div>
+        <div class="kpi accent full">
+          <p class="lab">Переплата сверх цены жилья ≈</p>
+          <div class="val" id="rNetOverpay">—</div>
+          <p class="lab" id="rNetOverpaySub" style="margin:6px 0 0;font-weight:500"></p>
+        </div>
+        <div class="kpi full">
+          <p class="lab">Итого ваших затрат ≈ (за весь срок)</p>
+          <div class="val" id="rTotal">—</div>
+          <p class="lab" id="rTotalSub" style="margin:6px 0 0;font-weight:500"></p>
+        </div>
+      </div>
+
+      <div class="meta-line">
+        <span class="chip">Ставка этап 1: <b id="cRate1">—</b></span>
+        <span class="chip">Ставка этап 2: <b id="cRate2">—</b></span>
+        <span class="chip">Срок: <b id="cMonths">—</b></span>
+      </div>
+
+      <!-- Two-phase breakdown -->
+      <div class="phases" id="phasesBox">
+        <div class="phase p1">
+          <div class="phase-h">
+            <span class="name">Этап 1 — Предварительный заём</span>
+            <span class="rate" id="ph1rate">—</span>
+          </div>
+          <div class="phase-rows">
+            <div class="r">Платёж по займу<b id="ph1pay">—</b></div>
+            <div class="r">Длительность<b id="ph1dur">—</b></div>
+            <div class="r">Проценты за этап<b id="ph1int">—</b></div>
+            <div class="r">Остаток после депозита<b id="ph1bal">—</b></div>
+          </div>
+          <p class="phase-note">Вы платите только проценты на полную сумму займа (тело не гасится). Параллельно копите на депозите ЖСС (ставка вклада 2% + госпремия 20%) — к переходу накопления (50% суммы займа) закрывают половину долга, и на жилищный этап остаётся ≈50%.</p>
+        </div>
+        <div class="phase p2">
+          <div class="phase-h">
+            <span class="name">Этап 2 — Жилищный заём</span>
+            <span class="rate" id="ph2rate">—</span>
+          </div>
+          <div class="phase-rows">
+            <div class="r">Платёж по займу<b id="ph2pay">—</b></div>
+            <div class="r">Длительность<b id="ph2dur">—</b></div>
+            <div class="r">Проценты за этап<b id="ph2int">—</b></div>
+            <div class="r">Остаток на старте<b id="ph2bal">—</b></div>
+          </div>
+          <p class="phase-note">После накопления 50% и достижения ОП≥16 заём переходит на сниженную ставку 3,5%–5%. Платёж пересчитан от остатка долга.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ SCHEDULE ============ -->
+  <section class="card sched-card" aria-labelledby="sched-title">
+    <div class="sched-controls">
+      <h2 id="sched-title" style="margin:0">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+        График погашения
+      </h2>
+      <div class="seg" role="group" aria-label="Детализация графика">
+        <button type="button" id="vYear" aria-pressed="true">По годам</button>
+        <button type="button" id="vMonth" aria-pressed="false">По месяцам</button>
+      </div>
+    </div>
+    <p class="card-hint">Основной долг, проценты и остаток. Жёлтая строка — момент перехода на жилищный этап.</p>
+    <details class="adv" id="schedDetails" open style="border-top:none;padding-top:0">
+      <summary style="margin-bottom:12px">Показать / скрыть таблицу</summary>
+      <div class="table-scroll">
+        <table id="schedTable">
+          <thead>
+            <tr>
+              <th id="thPeriod">Год</th>
+              <th>Платёж за период</th>
+              <th>Основной долг</th>
+              <th>Проценты</th>
+              <th>Остаток долга</th>
+            </tr>
+          </thead>
+          <tbody id="schedBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ CONDITIONS ============ -->
+  <section class="card cond-card" aria-labelledby="cond-title">
+    <h2 id="cond-title">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      Условия программы «Наурыз» (на 04.06.2026)
+    </h2>
+    <p class="card-hint">Зонтичная программа Отбасы банка: базовое «Наурыз», «Наурыз Жұмыскер» (рабочие профессии), «Наурыз Әскери» (военные/силовики).</p>
+
+    <div class="cond-grid">
+      <div class="cond"><div class="ci">%</div><div><div class="ct">Ставка предварительного этапа</div><div class="cv">7% или 9% годовых <span>7% — очередники/СУСН, состоящие на учёте; 9% — остальные граждане РК и кандасы</span></div></div></div>
+      <div class="cond"><div class="ci">↓</div><div><div class="ct">Ставка жилищного этапа</div><div class="cv">3,5% – 5% годовых <span>зависит от ОП: 16→5,0%, 20→4,8%, 48→3,5%</span></div></div></div>
+      <div class="cond"><div class="ci">₸</div><div><div class="ct">Первоначальный взнос</div><div class="cv">от 10% / от 20% <span>10% — первичка в чистовой отделке; 20% — черновая или вторичка. Әскери — от 0%</span></div></div></div>
+      <div class="cond"><div class="ci">⏱</div><div><div class="ct">Срок займа</div><div class="cv">до 19 лет <span>8 лет предварительный + 11 лет жилищный</span></div></div></div>
+      <div class="cond"><div class="ci">⌂</div><div><div class="ct">Лимит суммы займа</div><div class="cv">36 / 30 млн ₸ <span>36 млн — Астана/Алматы; 30 млн — остальные регионы; Әскери при ПВ 20–50% — до 80 млн</span></div></div></div>
+      <div class="cond"><div class="ci">◷</div><div><div class="ct">Депозит ЖСС для входа</div><div class="cv">от 2 млн ₸ <span>ставка вклада 2% + госпремия 20% (≤200 МРП). Льгота 3,5–5% — после 3 лет и ОП≥16</span></div></div></div>
+      <div class="cond"><div class="ci">⇄</div><div><div class="ct">Точка перехода на жилищный заём</div><div class="cv">накоплено 50% + ОП≥16 <span>не фиксированное число месяцев; ОП = начисл. вознаграждение × 1000 / договорная сумма</span></div></div></div>
+      <div class="cond"><div class="ci">⚑</div><div><div class="ct">Условия участия</div><div class="cv">первое жильё, 18–63 года <span>гражданство РК / кандас; нет жилья и сделок у семьи 5 лет; программой можно воспользоваться 1 раз</span></div></div></div>
+    </div>
+
+    <div class="disclaimer">
+      <b>Дисклеймер.</b> «Наурыз» — государственная программа с регулярно меняющимися условиями, ставками, лимитами и квотами фондирования. Любой расчёт этого калькулятора является <b>предварительным и ориентировочным</b>: он использует упрощённую двухэтапную модель и не заменяет официальный расчёт банка. Реальный ГЭСВ (годовая эффективная ставка) выше номинальной за счёт комиссий и страховок. Момент перехода между этапами зависит от вашего графика пополнений депозита. <b>Перед заключением договора обязательно сверяйте актуальные условия напрямую в Отбасы банке и на hcsbk.kz.</b> На дату сведения (04.06.2026) приём заявок цикла 2026 закрыт, идёт кредитная фаза; новый открытый приём не анонсирован. Изменение ставок Отбасы банка с 04.06.2026 (единые 8,5% по промежуточному займу) программу «Наурыз» не затрагивает. По состоянию на дату сведения ряд деловых СМИ сообщает о возможном пересмотре ставок Отбасы банка по ипотеке в целом — приведённые ставки (7%/9%, 3,5–5%) и якоря ОП актуальны на 04.06.2026 и требуют перепроверки в банке. Ставка жилищного этапа точна только в якорных точках ОП (16→5,0%; 20→4,8%; 48→3,5%); для промежуточных значений ОП банк публично её не закрепляет — калькулятор показывает линейную оценку, точное значение уточняйте в калькуляторе на hcsbk.kz. Депозитный взнос — упрощённая оценка и может отличаться от расчёта банка (зависит от договорной суммы и графика пополнений).
+      <div class="src">
+        Официальные источники:
+        <div class="src-list">
+          <a href="https://hcsbk.kz/ru/to-get-a-loan/nauryz/" target="_blank" rel="noopener noreferrer">Программа «Наурыз» — hcsbk.kz</a>
+          <a href="https://hcsbk.kz/ru/calc/" target="_blank" rel="noopener noreferrer">Кредитный калькулятор Отбасы банка</a>
+          <a href="https://hcsbk.kz/ru/most-important/helpful-information/performance-indicator/" target="_blank" rel="noopener noreferrer">Что такое оценочный показатель (ОП)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="as-of">Данные о программе актуальны на 04.06.2026.</span><br>
+    Калькулятор подготовлен ATAMŪRA GROUP для клиентов · Мы создаём наследие
+  </footer>
+</div>
+
+<script>
+"use strict";
+(function(){
+  // ---------- Program spec (source of truth: provided JSON, asOf 2026-06-04) ----------
+  var AS_OF = "04.06.2026";
+  var MAX_TERM_YEARS = 19;       // 8 предварительный + 11 жилищный
+  var PHASE1_MAX_YEARS = 8;
+  var PHASE1_MIN_YEARS = 3;      // минимальный "возраст" депозита для льготы
+  var DEPOSIT_TARGET = 0.5;      // накопить 50% суммы займа
+  var DEPOSIT_RATE = 0.02;       // 2% годовых на вклад (спец. ставка "Наурыз")
+
+  // ОП → ставка жилищного этапа (якорные точки из спеки)
+  var OP_ANCHORS = [
+    {op:16, rate:5.0},
+    {op:20, rate:4.8},
+    {op:48, rate:3.5}
+  ];
+
+  var VARIANTS = [
+    {id:"base7",  name:"Наурыз (базовое) — 7% · очередники/СУСН", rate:7, dpMin:10, dpMinHigh:20, maxLoan:36000000, askeri:false,
+      desc:"<b>Ставка 7%</b> — для состоящих на учёте как нуждающиеся в жилье (СУСН: лица с инвалидностью 1–2 гр., многодетные, дети-сироты из очереди, бюджетники, военнослужащие). Онлайн-подача на Baspana Market, конкурсный отбор по баллам. ПВ от 10% (первичка, чистовая) или 20% (черновая/вторичка)."},
+    {id:"base9",  name:"Наурыз (базовое) — 9% · остальные граждане", rate:9, dpMin:10, dpMinHigh:20, maxLoan:36000000, askeri:false,
+      desc:"<b>Ставка 9%</b> — для остальных граждан РК и кандасов, не подпадающих под льготную категорию. Условия идентичны направлению 7%, кроме ставки. Конкурс по баллам, проходного порога нет."},
+    {id:"work7",  name:"Наурыз Жұмыскер (рабочие) — 7% · очередники", rate:7, dpMin:10, dpMinHigh:20, maxLoan:36000000, askeri:false,
+      desc:"<b>Рабочие профессии, ставка 7%</b> (8000+ профессий, офисные исключены). Главное отличие — <b>без конкурса и баллов</b>, подача в филиале банка по мере поступления. Нужна справка с работы + ОПВ за 3 мес. Финусловия как у базовой «Наурыз»."},
+    {id:"work9",  name:"Наурыз Жұмыскер (рабочие) — 9% · остальные", rate:9, dpMin:10, dpMinHigh:20, maxLoan:36000000, askeri:false,
+      desc:"<b>Рабочие профессии, ставка 9%</b> — для работников рабочих профессий вне льготной категории. Без конкурса, подача в филиале. Нужна справка с работы + ОПВ за 3 мес."},
+    {id:"askeri", name:"Наурыз Әскери (военные/силовики) — 9%", rate:9, dpMin:0, dpMinHigh:0, maxLoan:36000000, askeri:true,
+      desc:"<b>Военные/силовики — получатели жилищных выплат</b> (МО, КНБ, МВД, МЧС и др.). Без конкурса — по спискам ведомств. <b>ПВ от 0%</b>; при ПВ 20–50% лимит займа до <b>80 млн ₸</b> по всем регионам. Только ставка 9% (льготных 7% нет)."}
+  ];
+
+  var REGIONS = [
+    {id:"astana",   name:"Астана",                       cap:36000000},
+    {id:"almaty",   name:"Алматы",                       cap:36000000},
+    {id:"shymkent", name:"Шымкент и областные центры",   cap:30000000},
+    {id:"other",    name:"Остальные регионы РК (области, моногорода, сёла)", cap:30000000}
+  ];
+
+  // ---------- helpers ----------
+  function $(id){return document.getElementById(id);}
+  function fmt(n){
+    if(!isFinite(n)||n===null) return "—";
+    n = Math.round(n);
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
+  }
+  function fmtMoney(n){return fmt(n)+" ₸";}
+  function parseNum(str){
+    if(typeof str==="number") return str;
+    if(!str) return 0;
+    var s = (""+str).replace(/\s/g,"").replace(/ /g,"").replace(",",".").replace(/[^0-9.]/g,"");
+    var v = parseFloat(s);
+    return isNaN(v)?0:v;
+  }
+  function fmtPct(p){
+    // 7 -> "7%", 4.8 -> "4,8%"
+    var s = (Math.round(p*100)/100).toString().replace(".",",");
+    return s+"%";
+  }
+
+  // ОП -> housing rate (piecewise linear between anchors)
+  function opToRate(op){
+    if(op<=OP_ANCHORS[0].op) return OP_ANCHORS[0].rate;
+    if(op>=OP_ANCHORS[OP_ANCHORS.length-1].op) return OP_ANCHORS[OP_ANCHORS.length-1].rate;
+    for(var i=0;i<OP_ANCHORS.length-1;i++){
+      var a=OP_ANCHORS[i], b=OP_ANCHORS[i+1];
+      if(op>=a.op && op<=b.op){
+        var t=(op-a.op)/(b.op-a.op);
+        return a.rate + t*(b.rate-a.rate);
+      }
+    }
+    return OP_ANCHORS[0].rate;
+  }
+
+  // Annuity payment. Handles rate=0 and n<=0.
+  function annuity(principal, annualRatePct, nMonths){
+    if(nMonths<=0) return 0;
+    if(principal<=0) return 0;
+    var i = annualRatePct/12/100;
+    if(i===0) return principal/nMonths;
+    var f = Math.pow(1+i, nMonths);
+    return principal * i * f / (f-1);
+  }
+
+  // ---------- state ----------
+  var state = {
+    dpMode:"pct",          // "pct" | "abs"
+    rateTouched:false
+  };
+
+  // ---------- populate selects ----------
+  (function init(){
+    var vSel=$("variant");
+    VARIANTS.forEach(function(v){
+      var o=document.createElement("option");
+      o.value=v.id; o.textContent=v.name; vSel.appendChild(o);
+    });
+    var rSel=$("region");
+    REGIONS.forEach(function(r){
+      var o=document.createElement("option");
+      o.value=r.id; o.textContent=r.name; rSel.appendChild(o);
+    });
+    vSel.value="base7";
+    rSel.value="astana";
+  })();
+
+  function currentVariant(){ return VARIANTS.find(function(v){return v.id===$("variant").value;}) || VARIANTS[0]; }
+  function currentRegion(){ return REGIONS.find(function(r){return r.id===$("region").value;}) || REGIONS[0]; }
+
+  // effective max loan: Askeri with DP 20-50% -> 80M, else regional cap
+  function effectiveMaxLoan(){
+    var v=currentVariant(), r=currentRegion();
+    if(v.askeri){
+      // need DP fraction; computed in readInputs, but for hint use region cap as base, raise note separately
+      return Math.max(r.cap, 80000000); // allow up to 80M; validation refines by DP
+    }
+    return r.cap;
+  }
+
+  // min DP percent depends on variant (finishing). We expose both 10 and 20; default to dpMin.
+  function minDpPct(){
+    var v=currentVariant();
+    return v.dpMin; // user may need 20 for черновая/вторичка — shown in hint
+  }
+
+  // ---------- read inputs ----------
+  function readInputs(){
+    var v=currentVariant(), r=currentRegion();
+    var price=parseNum($("price").value);
+    var dpRaw=parseNum($("dpValue").value);
+    var dpAbs, dpPct;
+    if(state.dpMode==="pct"){
+      dpPct=dpRaw;
+      dpAbs=price*dpRaw/100;
+    } else {
+      dpAbs=dpRaw;
+      dpPct = price>0 ? (dpRaw/price*100) : 0;
+    }
+    var loan = Math.max(0, price - dpAbs);
+    var termYears=parseInt($("term").value,10)||1;
+    var nMonths=termYears*12;
+    var rate1=parseNum($("rate").value);
+    var op=parseInt($("opRate").value,10)||16;
+    var rate2=opToRate(op);
+    var phase1Years=parseInt(parseNum($("phase1Years").value),10)||PHASE1_MAX_YEARS;
+
+    return {
+      v:v,r:r,price:price,dpAbs:dpAbs,dpPct:dpPct,loan:loan,
+      termYears:termYears,nMonths:nMonths,rate1:rate1,rate2:rate2,op:op,phase1Years:phase1Years
+    };
+  }
+
+  // ---------- validation ----------
+  function validate(inp){
+    var errs=[];
+    var v=inp.v, r=inp.r;
+
+    if(inp.price<=0) errs.push("Укажите стоимость жилья больше нуля.");
+
+    // DP bounds
+    var minPct = v.dpMin;
+    var dpField=$("dpValue");
+    if(inp.dpPct < minPct - 0.001 && inp.price>0){
+      if(v.askeri){
+        errs.push("Для «Наурыз Әскери» первоначальный взнос — от 0% до 50%.");
+      } else {
+        errs.push("Первоначальный взнос ниже минимума: для этого направления минимум "+minPct+"% (10% — первичка в чистовой отделке, 20% — черновая отделка или вторичное жильё).");
+      }
+      dpField.setAttribute("aria-invalid","true");
+    } else if(inp.dpPct>100){
+      errs.push("Первоначальный взнос не может превышать 100% стоимости.");
+      dpField.setAttribute("aria-invalid","true");
+    } else if(v.askeri && inp.dpPct>50.001){
+      errs.push("Для «Наурыз Әскери» максимальный первоначальный взнос — 50%.");
+      dpField.setAttribute("aria-invalid","true");
+    } else {
+      dpField.removeAttribute("aria-invalid");
+    }
+
+    // Loan cap
+    var cap = r.cap;
+    if(v.askeri && inp.dpPct>=20 && inp.dpPct<=50){
+      cap = 80000000; // raised limit
+    } else if(v.askeri){
+      cap = r.cap; // 0-20% -> regional cap
+    }
+    if(inp.loan > cap + 0.5){
+      errs.push("Сумма займа "+fmtMoney(inp.loan)+" превышает лимит "+fmtMoney(cap)+" для выбранного направления и региона. Увеличьте первоначальный взнос или выберите жильё дешевле.");
+      $("price").setAttribute("aria-invalid","true");
+    } else {
+      $("price").removeAttribute("aria-invalid");
+    }
+
+    // term
+    if(inp.termYears>MAX_TERM_YEARS){
+      errs.push("Срок не может превышать "+MAX_TERM_YEARS+" лет по программе «Наурыз».");
+    }
+
+    // rate sanity
+    if(inp.rate1<=0) errs.push("Укажите ставку вознаграждения больше 0 (программные 7% или 9%).");
+    if(inp.rate1>30) errs.push("Проверьте ставку — значение выглядит слишком большим.");
+
+    // phase1 bounds
+    if(inp.phase1Years<PHASE1_MIN_YEARS){
+      errs.push("Минимальный «возраст» депозита для льготной ставки — "+PHASE1_MIN_YEARS+" года. Предварительный этап не может быть короче 3 лет.");
+    }
+    if(inp.phase1Years>PHASE1_MAX_YEARS){
+      errs.push("Длительность предварительного этапа не может превышать "+PHASE1_MAX_YEARS+" лет.");
+    }
+    // должен наступить жилищный этап, иначе тело долга не гасится накоплениями
+    if(inp.termYears<=inp.phase1Years){
+      errs.push("Срок займа должен быть больше длительности предварительного этапа ("+inp.phase1Years+" "+yearWord(inp.phase1Years)+"): иначе заём не переходит на жилищный этап и тело долга не погашается. Увеличьте срок или уменьшите предварительный этап.");
+    }
+    // жилищный этап не дольше 11 лет (программа: до 8 предв. + до 11 жилищный = до 19)
+    if(inp.termYears - inp.phase1Years > 11){
+      errs.push("Жилищный этап не может превышать 11 лет (сейчас "+(inp.termYears-inp.phase1Years)+"): уменьшите общий срок или увеличьте предварительный этап.");
+    }
+
+    return {errs:errs, cap:cap};
+  }
+
+  // ---------- core compute (two-phase «Наурыз» model) ----------
+  // Этап 1 (предварительный заём): ТОЛЬКО проценты на полную сумму займа — тело не гасится.
+  // Параллельно заёмщик копит на депозите ЖСС 50% от суммы займа.
+  // В точке перехода депозит закрывает половину тела; этап 2 (жилищный заём)
+  // амортизирует оставшиеся ≈50% по сниженной ставке.
+  function compute(inp){
+    var loan=inp.loan, n=inp.nMonths;
+    var n1 = Math.min(inp.phase1Years, inp.termYears) * 12;
+    n1 = Math.min(n1, n);
+    if(n1<0) n1=0;
+    var n2 = n - n1;
+
+    // Этап 1 — только проценты (interest-only) на полную сумму займа.
+    var i1 = inp.rate1/12/100;
+    var pay1 = loan * i1;                 // вознаграждение по займу, тело не амортизируется
+    var ph1Interest = pay1 * n1;
+    var schedule=[];                      // {m, pay, principal, interest, balance, phase}
+    for(var m=1;m<=n1;m++){
+      schedule.push({m:m,pay:pay1,principal:0,interest:pay1,balance:loan,phase:1});
+    }
+
+    // Накопление на депозите: цель — 50% суммы займа к концу этапа 1.
+    var depositTarget = loan*DEPOSIT_TARGET;
+    var depositMonthly = solveDeposit(depositTarget, n1>0?n1:Math.min(PHASE1_MAX_YEARS,inp.termYears)*12);
+
+    // Переход: накопленный депозит (≈50% займа) гасит половину тела.
+    var balAfter1 = Math.max(0, loan - depositTarget);
+
+    // Этап 2 — жилищный заём: амортизация остатка по сниженной ставке.
+    var pay2=0, ph2Interest=0;
+    if(n2>0 && balAfter1>0.5){
+      pay2=annuity(balAfter1, inp.rate2, n2);
+      var i2=inp.rate2/12/100, b2=balAfter1;
+      for(var k=1;k<=n2;k++){
+        var int2=(i2===0)?0:b2*i2;
+        var pr2=pay2-int2;
+        if(pr2>b2) pr2=b2;
+        b2-=pr2;
+        ph2Interest+=int2;
+        schedule.push({m:n1+k,pay:int2+pr2,principal:pr2,interest:int2,balance:Math.max(0,b2),phase:2});
+        if(b2<=0.5){b2=0;break;}
+      }
+    }
+
+    var totalInterest=ph1Interest+ph2Interest;   // переплата = проценты банку за оба этапа
+    var totalPaid=loan+totalInterest;            // банк получает тело займа + проценты
+
+    return {
+      n:n,n1:n1,n2:n2,
+      pay1:pay1,pay2:pay2,
+      ph1Interest:ph1Interest,ph2Interest:ph2Interest,
+      balAfter1:balAfter1,depositTarget:depositTarget,
+      totalInterest:totalInterest,totalPaid:totalPaid,
+      depositMonthly:depositMonthly,
+      schedule:schedule
+    };
+  }
+
+  // Solve required monthly deposit contribution to reach target with monthly 2% capitalization
+  // and ~annual gov premium (20% of yearly contributions, capped). Iterative.
+  function solveDeposit(target, nMonths){
+    if(nMonths<=0||target<=0) return 0;
+    var rm=DEPOSIT_RATE/12;
+    var MRP_CAP_BASE=865000;     // 2026: 200 МРП base for premium = 865 000 ₸
+    // FV given contribution c
+    function fv(c){
+      var bal=0;
+      for(var m=1;m<=nMonths;m++){
+        bal=(bal+c)*(1+rm);
+        if(m%12===0){
+          var yearlyContrib=c*12;
+          var premBase=Math.min(yearlyContrib, MRP_CAP_BASE);
+          bal+=0.20*premBase;
+        }
+      }
+      return bal;
+    }
+    // bisection on c
+    var lo=0, hi=target/nMonths*1.2 + 1; // upper bound: ignoring all interest needs target/n
+    // ensure hi large enough
+    while(fv(hi)<target && hi<target){hi*=1.5;}
+    for(var it=0;it<60;it++){
+      var mid=(lo+hi)/2;
+      if(fv(mid)<target) lo=mid; else hi=mid;
+    }
+    return (lo+hi)/2;
+  }
+
+  // ---------- render ----------
+  var scheduleCache=[];
+  var schedView="year";
+
+  function render(){
+    var inp=readInputs();
+    var vres=validate(inp);
+    var errBox=$("errBox"), errList=$("errList");
+
+    if(vres.errs.length){
+      errList.innerHTML="";
+      vres.errs.forEach(function(e){
+        var li=document.createElement("li"); li.textContent=e; errList.appendChild(li);
+      });
+      errBox.classList.add("show");
+      // still render what we can if loan computable & no fatal price issue? We blank results to avoid misleading numbers.
+      blankResults();
+      return;
+    } else {
+      errBox.classList.remove("show");
+    }
+
+    var c=compute(inp);
+    scheduleCache=c.schedule;
+
+    // KPI hero — совокупная ежемесячная нагрузка этапа 1 (проценты + взнос на депозит)
+    $("rMonthly").textContent=fmt(c.pay1 + c.depositMonthly);
+    $("rInterestOnly").textContent=fmt(c.pay1)+" ₸";
+    $("rDeposit").textContent=fmt(c.depositMonthly)+" ₸";
+    $("rPhase2Pay").textContent=(c.n2>0 && c.pay2>0)?fmt(c.pay2):"—";
+    if(c.n2>0 && c.pay2>0){
+      $("rMonthlySub").textContent="Проценты банку + ваши накопления на депозит. На этапе 2 нагрузка падает до "+fmt(c.pay2)+" ₸/мес ("+fmtPct(inp.rate2)+") — только платёж банку.";
+    } else {
+      $("rMonthlySub").textContent="Весь срок проходит по ставке предварительного этапа.";
+    }
+
+    // KPI grid — честная картина стоимости
+    var depositContrib = c.depositMonthly * c.n1;            // ваши взносы на депозит за этап 1
+    var phase2Total = c.balAfter1 + c.ph2Interest;           // тело этапа 2 + проценты этапа 2
+    var totalCash = inp.dpAbs + c.ph1Interest + depositContrib + phase2Total; // весь отток денег
+    var depositBenefit = Math.max(0, c.depositTarget - depositContrib);       // госпремия + % вклада
+    var netOverpay = Math.max(0, totalCash - inp.price);     // переплата сверх цены жилья
+    $("rLoan").textContent=fmtMoney(inp.loan);
+    $("rDp").innerHTML=fmt(inp.dpAbs)+" ₸ <small>("+ (Math.round(inp.dpPct*10)/10).toString().replace(".",",") +"%)</small>";
+    $("rOverpay").textContent=fmtMoney(c.totalInterest);
+    $("rNetOverpay").textContent=fmtMoney(netOverpay);
+    $("rNetOverpaySub").textContent="проценты банку "+fmt(c.totalInterest)+" − выгода депозита ≈"+fmt(depositBenefit)+" ₸ (госпремия + % вклада)";
+    $("rTotal").textContent=fmtMoney(totalCash);
+    $("rTotalSub").textContent="ПВ "+fmt(inp.dpAbs)+" + проценты "+fmt(c.totalInterest)+" + взносы на депозит ≈"+fmt(depositContrib)+" ₸";
+
+    // chips
+    $("cRate1").textContent=fmtPct(inp.rate1);
+    $("cRate2").textContent = c.n2>0 ? fmtPct(inp.rate2) : "—";
+    $("cMonths").textContent=c.n+" мес. ("+inp.termYears+" "+yearWord(inp.termYears)+")";
+
+    // phases
+    $("ph1rate").textContent=fmtPct(inp.rate1);
+    $("ph1pay").textContent=fmt(c.pay1)+" ₸/мес";
+    $("ph1dur").textContent=(c.n1/12).toFixed(c.n1%12?1:0).replace(".",",")+" "+yearWord(Math.round(c.n1/12))+" ("+c.n1+" мес.)";
+    $("ph1int").textContent=fmtMoney(c.ph1Interest);
+    $("ph1bal").textContent=fmtMoney(c.balAfter1);
+
+    var ph2box=$("phasesBox").querySelector(".phase.p2");
+    if(c.n2>0 && c.pay2>0){
+      ph2box.style.display="";
+      $("ph2rate").textContent=fmtPct(inp.rate2);
+      $("ph2pay").textContent=fmt(c.pay2)+" ₸/мес";
+      $("ph2dur").textContent=(c.n2/12).toFixed(c.n2%12?1:0).replace(".",",")+" "+yearWord(Math.round(c.n2/12))+" ("+c.n2+" мес.)";
+      $("ph2int").textContent=fmtMoney(c.ph2Interest);
+      $("ph2bal").textContent=fmtMoney(c.balAfter1);
+    } else {
+      ph2box.style.display="none";
+    }
+
+    renderSchedule();
+  }
+
+  function blankResults(){
+    ["rMonthly","rInterestOnly","rDeposit","rPhase2Pay","rLoan","rDp","rOverpay","rNetOverpay","rTotal","cRate1","cRate2","cMonths",
+     "ph1rate","ph1pay","ph1dur","ph1int","ph1bal","ph2rate","ph2pay","ph2dur","ph2int","ph2bal"]
+     .forEach(function(id){ if($(id)) $(id).textContent="—"; });
+    ["rNetOverpaySub","rTotalSub"].forEach(function(id){ if($(id)) $(id).textContent=""; });
+    $("rMonthlySub").textContent="Исправьте ошибки ввода, чтобы увидеть расчёт.";
+    $("schedBody").innerHTML="";
+  }
+
+  function yearWord(y){
+    y=Math.abs(y)%100; var y1=y%10;
+    if(y>10&&y<20) return "лет";
+    if(y1>1&&y1<5) return "года";
+    if(y1===1) return "год";
+    return "лет";
+  }
+
+  function renderSchedule(){
+    var body=$("schedBody");
+    body.innerHTML="";
+    if(!scheduleCache.length){return;}
+    var inp=readInputs();
+    var n1=Math.min(inp.phase1Years,inp.termYears)*12;
+
+    if(schedView==="month"){
+      $("thPeriod").textContent="Месяц";
+      var transitionShown=false;
+      scheduleCache.forEach(function(row){
+        if(row.phase===2 && !transitionShown){
+          addSep(body, "▸ Переход на жилищный этап: накопления закрыли 50% займа · ставка "+fmtPct(inp.rate2));
+          transitionShown=true;
+        }
+        var tr=document.createElement("tr");
+        tr.innerHTML="<td>"+row.m+"</td><td>"+fmt(row.pay)+"</td><td>"+fmt(row.principal)+"</td><td>"+fmt(row.interest)+"</td><td>"+fmt(row.balance)+"</td>";
+        body.appendChild(tr);
+      });
+    } else {
+      $("thPeriod").textContent="Год";
+      // aggregate by year
+      var years={};
+      var order=[];
+      scheduleCache.forEach(function(row){
+        var y=Math.ceil(row.m/12);
+        if(!years[y]){years[y]={pay:0,principal:0,interest:0,balance:row.balance,lastM:row.m, hasP2:false}; order.push(y);}
+        years[y].pay+=row.pay; years[y].principal+=row.principal; years[y].interest+=row.interest;
+        years[y].balance=row.balance; years[y].lastM=row.m;
+        if(row.phase===2) years[y].hasP2=true;
+      });
+      var transitionYear=Math.ceil((n1+1)/12);
+      order.forEach(function(y){
+        if(y===transitionYear && years[y].hasP2 && n1>0 && n1<inp.nMonths){
+          addSep(body,"▸ Год "+y+": переход на жилищный этап (накопления закрыли 50%) · ставка "+fmtPct(inp.rate2));
+        }
+        var d=years[y];
+        var tr=document.createElement("tr");
+        tr.innerHTML="<td>Год "+y+"</td><td>"+fmt(d.pay)+"</td><td>"+fmt(d.principal)+"</td><td>"+fmt(d.interest)+"</td><td>"+fmt(d.balance)+"</td>";
+        body.appendChild(tr);
+      });
+    }
+  }
+
+  function addSep(body,text){
+    var tr=document.createElement("tr"); tr.className="phase-sep";
+    var td=document.createElement("td"); td.colSpan=5; td.textContent=text;
+    tr.appendChild(td); body.appendChild(tr);
+  }
+
+  // ---------- UI wiring ----------
+  function applyVariantDefaults(){
+    var v=currentVariant();
+    // rate
+    if(!state.rateTouched){
+      $("rate").value=v.rate;
+    }
+    $("variantDesc").innerHTML=v.desc;
+    // dp hint
+    updateDpHint();
+    // region hint (cap may change w/ askeri)
+    updateRegionHint();
+  }
+
+  function updateDpHint(){
+    var v=currentVariant();
+    var hint=$("dpHint");
+    if(v.askeri){
+      hint.innerHTML="Для «Наурыз Әскери» — <b>от 0% до 50%</b>. При ПВ 20–50% лимит займа повышается до 80 млн ₸.";
+    } else {
+      hint.innerHTML="Минимум <b>10%</b> — первичка в чистовой отделке; <b>20%</b> — черновая отделка или вторичное жильё.";
+    }
+  }
+
+  function updateRegionHint(){
+    var v=currentVariant(), r=currentRegion();
+    var cap=r.cap;
+    var extra="";
+    if(v.askeri){
+      extra=" Для «Наурыз Әскери» при ПВ 20–50% — до <b>80 млн ₸</b>.";
+    }
+    $("regionHint").innerHTML="Максимальная сумма займа: <b>"+fmtMoney(cap)+"</b>."+extra+" Это лимит займа, а не цена жилья.";
+  }
+
+  function setDpMode(mode){
+    if(mode===state.dpMode) return;
+    var inp=readInputs(); // capture current absolute/pct before switch
+    state.dpMode=mode;
+    var dpField=$("dpValue");
+    if(mode==="pct"){
+      $("dpPct").setAttribute("aria-pressed","true");
+      $("dpAbs").setAttribute("aria-pressed","false");
+      $("dpSuffix").textContent="%";
+      dpField.value=(Math.round(inp.dpPct*10)/10).toString().replace(".",",");
+      dpField.setAttribute("inputmode","decimal");
+    } else {
+      $("dpAbs").setAttribute("aria-pressed","true");
+      $("dpPct").setAttribute("aria-pressed","false");
+      $("dpSuffix").textContent="₸";
+      dpField.value=fmt(inp.dpAbs);
+      dpField.setAttribute("inputmode","numeric");
+    }
+    render();
+  }
+
+  // format price field with spaces on blur
+  function formatMoneyField(el){
+    var v=parseNum(el.value);
+    el.value = v>0 ? fmt(v) : "";
+  }
+
+  // slider fill
+  function updateSliderFill(el){
+    var min=parseFloat(el.min), max=parseFloat(el.max), val=parseFloat(el.value);
+    var pct=((val-min)/(max-min))*100;
+    el.style.setProperty("--pct", pct+"%");
+  }
+
+  // ---------- events ----------
+  $("variant").addEventListener("change", function(){ applyVariantDefaults(); render(); });
+  $("region").addEventListener("change", function(){ updateRegionHint(); render(); });
+
+  $("price").addEventListener("input", render);
+  $("price").addEventListener("blur", function(){ formatMoneyField(this); render(); });
+
+  $("dpValue").addEventListener("input", render);
+  $("dpValue").addEventListener("blur", function(){
+    if(state.dpMode==="abs"){ formatMoneyField(this); }
+    render();
+  });
+
+  $("dpPct").addEventListener("click", function(){ setDpMode("pct"); });
+  $("dpAbs").addEventListener("click", function(){ setDpMode("abs"); });
+
+  $("term").addEventListener("input", function(){
+    var y=parseInt(this.value,10);
+    $("termVal").textContent=y;
+    this.setAttribute("aria-valuetext", y+" "+yearWord(y));
+    updateSliderFill(this);
+    render();
+  });
+
+  $("rate").addEventListener("input", function(){ state.rateTouched=true; render(); });
+  $("resetRate").addEventListener("click", function(){
+    state.rateTouched=false;
+    $("rate").value=currentVariant().rate;
+    render();
+  });
+
+  $("opRate").addEventListener("input", function(){
+    var op=parseInt(this.value,10);
+    $("opShow").textContent=op;
+    $("housingRateShow").textContent=(Math.round(opToRate(op)*10)/10).toString().replace(".",",");
+    render();
+  });
+  $("phase1Years").addEventListener("input", render);
+  $("phase1Years").addEventListener("blur", render);
+
+  $("vYear").addEventListener("click", function(){
+    schedView="year"; this.setAttribute("aria-pressed","true"); $("vMonth").setAttribute("aria-pressed","false"); renderSchedule();
+  });
+  $("vMonth").addEventListener("click", function(){
+    schedView="month"; this.setAttribute("aria-pressed","true"); $("vYear").setAttribute("aria-pressed","false"); renderSchedule();
+  });
+
+  // ---------- boot ----------
+  applyVariantDefaults();
+  updateSliderFill($("term"));
+  updateSliderFill($("opRate"));
+  $("opShow").textContent=$("opRate").value;
+  $("housingRateShow").textContent=(Math.round(opToRate(parseInt($("opRate").value,10))*10)/10).toString().replace(".",",");
+  // format initial price
+  formatMoneyField($("price"));
+  render();
+})();
+</script>
+</body>
+</html>
