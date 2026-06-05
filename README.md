@@ -4,7 +4,7 @@
 
 ## 🔗 Живая версия
 
-👉 **https://dakeshisan.github.io/nauryz-calculator/**
+👉 **https://atamuragroup.github.io/nauryz-calculator/**
 
 ## Что это
 
